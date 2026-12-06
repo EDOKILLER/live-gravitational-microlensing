@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and credit the data providers listed in README.md (OGLE, KMTNet, NASA Exoplanet Archive)."
+title: "Live Gravitational Microlensing (Lenti gravitazionali in diretta): microlensing events toward the Galactic bulge, Paczyński fits, anomalies and probable lens mass"
+version: "1.0"
+date-released: 2026-12-06
+license: BSD-3-Clause
+repository-code: "https://github.com/EDOKILLER/live-gravitational-microlensing"
+authors:
+  - family-names: Battistel
+    given-names: Edoardo
+keywords:
+  - astronomy
+  - gravitational microlensing
+  - exoplanets
+  - OGLE
+  - KMTNet
+  - Paczynski
+  - Galactic bulge
+  - light curves

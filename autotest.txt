@@ -1,0 +1,63 @@
+=== AUTOTEST Lenti gravitazionali in diretta 1.0 – 06/12/2026 11:59:38
+Python 3.14.4, numpy 2.3.5, scipy 1.16.3, matplotlib 3.10.7+dfsg1
+--- 1. Calcoli (senza rete)
+  OK   coordinate galattiche di Sgr A* – l = -0.056, b = -0.046
+  OK   ore e gradi sessagesimali
+  OK   nomi degli eventi
+  OK   regola dei dati KMTNet
+  OK   lettura di lenses.par (OGLE-III)
+  OK   lettura di listpage.dat (2016, 2025, 2026)
+  OK   adattamento di una curva finta (2 telescopi, blending) – tE = 24.74 ± 0.23 (vero 25), u0 = 0.1216 (vero 0,12), scarti ['-1.6σ', '+1.0σ', '-1.1σ']
+  OK   errori ricalibrati (1,3 → 1) – 0.75, 0.79
+  OK   nessuna anomalia in una curva semplice – 0 trovate
+  OK   trova un pianeta finto (picco a t0 + 8 d) – Δχ² = 1928
+  OK   massa per tE = 20 d (tipico: 0,1–1 M☉) – M = 0.43 M☉, D_L = 6.9 kpc, p_bulge = 0.67, n_eff = 550
+  OK   tE corto → massa piccola, tE lungo → massa grande – 0.052 < 0.43 < 0.60 M☉; P(resti) tE 150 d = 0.44
+--- 2. Finestra e dati veri (OGLE, KMTNet, Exoplanet Archive)
+   · 288 pianeti pubblicati scoperti col microlensing
+   · carico l'elenco OGLE 2026…
+   · 929 eventi OGLE 2026
+   · adatto il modello di Paczyński a OGLE-2026-BLG-0182…
+   · OGLE-2026-BLG-0182: tE = 409.95 ± 71.92 d, u0 = 0.3783, χ²/gdl = 1.01, 0 anomalie candidate
+   · carico l'elenco OGLE 2005…
+   · 580 eventi OGLE 2005
+   · adatto il modello di Paczyński a OGLE-2005-BLG-390…
+   · OGLE-2005-BLG-390: tE = 11.34 ± 0.32 d, u0 = 0.3424, χ²/gdl = 1.61, 0 anomalie candidate
+   · scheda salvata: OGLE-2005-BLG-390_microlensing.pdf, OGLE-2005-BLG-390_microlensing.png, OGLE-2005-BLG-390_fit.csv
+   · carico l'elenco KMTNet 2025…
+   · 3347 eventi KMTNet 2025
+   · adatto il modello di Paczyński a KMT-2025-BLG-3112…
+   · KMT-2025-BLG-3112: tE = 43.87 ± 166.33 d, u0 = 0.7803, χ²/gdl = 1.41, 1 anomalie candidate
+   · adatto il modello di Paczyński a KMT-2025-BLG-0001…
+   · KMT-2025-BLG-0001: tE = 10.71 ± 0.21 d, u0 = 0.7153, χ²/gdl = 2.27, 2 anomalie candidate
+   · carico l'elenco KMTNet 2025…
+   · 3347 eventi KMTNet 2025
+   · unisco i dati di OGLE-2025-BLG-0100
+   · adatto il modello di Paczyński a KMT-2025-BLG-0001…
+   · KMT-2025-BLG-0001: tE = 10.72 ± 0.21 d, u0 = 0.7158, χ²/gdl = 2.25, 2 anomalie candidate
+   · carico l'elenco OGLE 2026…
+   · 929 eventi OGLE 2026
+   · adatto il modello di Paczyński a OGLE-2026-BLG-0001…
+   · OGLE-2026-BLG-0001: tE = 42.25 ± 0.80 d, u0 = 0.1891, χ²/gdl = 0.85, 0 anomalie candidate
+   · elenco salvato: OGLE_2026_events.csv
+--- 3. Controllo della finestra (libreria comune)
+  scala 100 %: finestra 2704×1456 pixel, riga 49 px, dpi grafici 250
+  scala 150 %: finestra 2704×1456 pixel, riga 73 px, dpi grafici 372
+  scala 200 %: finestra 2704×1456 pixel, riga 96 px, dpi grafici 490
+  2007 controlli della finestra, 0 problemi
+--- RIASSUNTO
+  OK   calcoli  – 12/12
+  OK   elenco dell'anno in corso  – OGLE 2026: 929 eventi
+  OK   pianeti pubblicati (Exoplanet Archive)  – 278 eventi con pianeti
+  OK   OGLE-2005-BLG-390: tE e u0 come pubblicati  – tE = 11.34 ± 0.32 d (Beaulieu 11,03; EWS 11,73), u0 = 0.342
+  OK   OGLE-2005-BLG-390: pianeta riconosciuto  – OGLE-2005-BLG-390L b
+  OK   OGLE-2005-BLG-390: massa della stella (Beaulieu 0,22 M☉)  – M = 0.25 (0.09–0.55) M☉, D_L = 7.5 kpc
+  OK   filtro «Pianeti pubblicati» (2005)  – 2 eventi
+  OK   scheda PDF + PNG + CSV  – OGLE-2005-BLG-390_microlensing.pdf 44 kB
+  OK   KMT-2025-BLG-0001 (6 telescopi KMTNet)  – tE = 10.71 d (KMTNet 9,99), u0 = 0.715 (0,839), 6 insiemi
+  OK   KMTNet + OGLE uniti (OGLE-2025-BLG-0100)  – OGLE-2025-BLG-0100: tE = 10.72 d, 7 insiemi
+  OK   tabella «In corso»  – 30 righe
+  OK   elenco CSV  – OGLE_2026_events.csv
+  OK   finestra  – 2007 controlli, 0 problemi
+  OK   nessun errore nella finestra
+14/14 – AUTOTEST SUPERATO

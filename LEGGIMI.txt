@@ -1,0 +1,78 @@
+LENTI GRAVITAZIONALI IN DIRETTA 1.0 – microlensing verso il centro della Galassia
+© 2026 Edoardo Battistel · licenza BSD-3
+
+Che cosa fa
+-----------
+Quando una stella (la lente) passa quasi davanti a un'altra più lontana (la sorgente), la sua gravità
+ne ingrandisce la luce per giorni o settimane. Il programma:
+  - scarica gli elenchi degli eventi di OGLE (Early Warning System: OGLE-III 2002–2009, OGLE-IV
+    2011–2019 e 2022–oggi) e di KMTNet (2016–oggi) e le loro curve di luce in banda I;
+  - adatta il modello di Paczyński (lente e sorgente puntiformi): t0, u0, tE, flusso della sorgente e
+    del fondo per ogni telescopio, errori ricalibrati, punti isolati scartati;
+  - unisce, se vuoi, i dati OGLE e KMTNet dello stesso evento;
+  - cerca anomalie (gruppi di misure tutte dallo stesso lato del modello vicino al massimo: possibili
+    pianeti o stelle doppie) e le colora di viola;
+  - stima la massa e la distanza probabili della lente dal solo tE con un modello della Galassia
+    (disco + barra, IMF di Kroupa con nane bianche, stelle di neutroni e buchi neri, velocità
+    semplici): è una probabilità, non una misura (servirebbe la parallasse);
+  - riconosce gli eventi con un pianeta pubblicato (NASA Exoplanet Archive);
+  - mostra gli eventi nel cielo e la distribuzione dei tE; nell'anno in corso la scheda «In corso»
+    dice quali eventi stanno salendo (a stagione chiusa, da novembre a febbraio, lo dice).
+
+Schede: Curva · Massa · Cielo · Parametri · Elenco · In corso · Note · Registro.
+Uscite (in inglese) in ~/Scrivania/Astronomia/Microlensing/Risultati/<data_ora>/:
+  <evento>_microlensing.pdf e .png (scheda), <evento>_fit.csv, <survey>_<anno>_events.csv.
+
+Prove vere (6/12/2026)
+----------------------
+  OGLE-2005-BLG-390 (super-Terra fredda): tE = 11,34 ± 0,32 d, u0 = 0,342 (Beaulieu et al. 2006:
+  11,03 e 0,359; EWS 11,73); massa della stella 0,25 M☉ (0,09–0,55), pubblicata 0,22 M☉.
+  OGLE-2026-BLG-0001: tE 42,3 d (EWS 42,9); OGLE-2025-BLG-0001: 28,9 d (28,6);
+  KMT-2025-BLG-0001: 10,7 d (KMTNet 10,0). KMT-2024-BLG-0001 e KMT-2026-BLG-0001 non seguono il
+  modello semplice (salita storta, due picchi): segnalati come anomalie.
+  OGLE da sola ha pochi punti nell'anomalia di OGLE-2005-BLG-390 (10 agosto 2005): il pianeta fu
+  visto dalle reti PLANET e RoboNet, che il programma non ha.
+
+Dati e rete
+-----------
+Cache in ~/Scrivania/Astronomia/Microlensing/cache/ (anni passati per sempre, anno in corso
+aggiornato ogni 6 ore; «Riscarica i dati» rifà elenco e curva dell'evento scelto).
+OGLE: www.astrouw.edu.pl (i file stanno lì, non su ogle.astrouw.edu.pl). KMTNet è lento
+(3–6 s per evento). Solo IPv4, tempo massimo per ogni richiesta. MOA/PRIME
+(moaprime.massey.ac.nz) dalla rete di casa non risponde: per ora non c'è.
+Regola di KMTNet: i dati sono riservati fino al 1° luglio dell'anno dopo (quelli 2026 fino al
+1/7/2027): si possono guardare ma non pubblicare. Il programma lo scrive nella scheda.
+
+Comandi
+-------
+  python3 microlensing.py                               finestra
+  python3 microlensing.py --autotest                    prove dei calcoli, eventi veri, salvataggi e
+                                                        finestra a 100/150/200 % (libreria comune)
+  python3 microlensing.py --scala 200                   dimensione del testo all'avvio
+  python3 microlensing.py --evento OGLE-2005-BLG-390    scheda PDF + PNG + CSV senza finestra
+                                                        (--unisci: anche i dati dell'altra survey)
+  python3 microlensing.py --elenco KMT --anno 2025      elenco degli eventi in CSV
+
+Compilare e installare
+----------------------
+  cd ~/Claude/Astropy/programma_microlensing/versione_1.0
+  bash crea_eseguibile_ubuntu.sh 2>&1 | tee ~/Claude/Astropy/microlensing_compila.txt
+Fa l'autotest, crea dist/LentiGravitazionali, rifà l'autotest sull'eseguibile e lo installa nel menu
+e sulla Scrivania (StartupWMClass=Lentigravitazionali).
+
+File
+----
+  microlensing.py          finestra (libreria comune finestra_comune.py 1.1, copiata qui)
+  motore_microlensing.py   dati, modello di Paczyński, anomalie, massa della lente, grafici, PDF e CSV
+  finestra_comune.py       libreria comune delle finestre, versione 1.1 (non modificare qui)
+  crea_icona.py            disegna lenti_gravitazionali.png / .ico
+  crea_eseguibile_ubuntu.sh
+
+Fonti
+-----
+Paczyński 1986, ApJ 304, 1 · Udalski 2003, AcA 53, 291 (EWS) · Udalski, Szymański & Szymański 2015,
+AcA 65, 1 (OGLE-IV) · Kim et al. 2016, JKAS 49, 37 (KMTNet) · Beaulieu et al. 2006, Nature 439, 437
+(OGLE-2005-BLG-390Lb) · Dwek et al. 1995, ApJ 445, 716 (barra) · Kroupa 2001, MNRAS 322, 231 ·
+Gould 2000, ApJ 535, 928 (resti stellari) · Han & Gould 1995, ApJ 447, 53 (modello degli eventi) ·
+NASA Exoplanet Archive. Ringraziamento richiesto da KMTNet: dati del sistema KMTNet gestito dal KASI
+ai siti CTIO (Cile), SAAO (Sudafrica) e SSO (Australia); trasferimento sostenuto da KREONET.
